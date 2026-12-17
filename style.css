@@ -1,0 +1,52 @@
+:root { --ink:#0d1117; --dim:#2b333d; --line:#8a96a3; --bg:#fff; --soft:#f1f4f7; --blue:#0b3d63; --red:#8f0f0f; --redbg:#fde8e8; --green:#0b5a2b; --greenbg:#e3f4e8; --amber:#6b4300; --amberbg:#fff3d6; }
+* { box-sizing: border-box; }
+html { font-size: 19px; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-weight: 500; color: var(--ink); background: var(--bg); line-height: 1.4; }
+header { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .6rem 1rem; background: var(--blue); color: #fff; }
+h1 { font-size: 1.15rem; margin: 0; font-weight: 800; }
+h2 { font-size: 1.1rem; margin: 1.4rem 0 .6rem; font-weight: 800; }
+main { max-width: 760px; margin: 0 auto; padding: 0 1rem 5rem; }
+.num { font-variant-numeric: tabular-nums; font-weight: 800; }
+.dim { color: var(--dim); font-size: .9rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .5rem 1rem; border: 2px solid var(--blue); border-radius: 10px; background: #fff; color: var(--blue); font: inherit; font-weight: 700; cursor: pointer; }
+.btn.primary { background: #fff; color: var(--blue); border-color: #fff; }
+.btn.small { min-height: 44px; padding: .3rem .7rem; font-size: .9rem; }
+.btn:active { transform: scale(.98); }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.card { border: 2px solid var(--line); border-radius: 12px; padding: .9rem; margin: .8rem 0; }
+.ampel { border-radius: 14px; padding: 1rem; margin-top: 1rem; }
+.ampel.ok { background: var(--greenbg); color: var(--green); }
+.ampel.rot { background: var(--redbg); color: var(--red); }
+.ampel.gelb { background: var(--amberbg); color: var(--amber); }
+.ampel .gross { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ampel .klein { font-size: 1rem; font-weight: 700; }
+.posten { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+.posten:first-of-type { border-top: 0; }
+.posten .titel { font-weight: 800; }
+.posten .betrag { text-align: right; }
+.posten .betrag .b { font-size: 1.15rem; font-weight: 800; }
+.posten .betrag .n { font-size: .85rem; color: var(--dim); }
+.posten.erledigt { opacity: .55; }
+.posten label { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+input[type=checkbox] { width: 28px; height: 28px; }
+.ls h3 { font-size: 1rem; margin: 0 0 .4rem; font-weight: 800; }
+.zeile { display: grid; grid-template-columns: 1fr auto; gap: .3rem .6rem; align-items: center; padding: .6rem 0; border-top: 1px solid var(--soft); }
+.zeile .t { font-weight: 700; }
+.zeile .s { font-size: .9rem; color: var(--dim); }
+.stepper { display: flex; align-items: center; gap: .3rem; }
+.stepper button { width: 48px; height: 48px; border: 2px solid var(--blue); border-radius: 10px; background: #fff; color: var(--blue); font-size: 1.4rem; font-weight: 800; }
+.stepper .wert { min-width: 2.2rem; text-align: center; font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.stepper .wert.leer { color: var(--red); }
+select, input[type=text], input[type=number] { font: inherit; min-height: 48px; padding: .3rem .5rem; border: 2px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); max-width: 100%; }
+details { border: 2px solid var(--line); border-radius: 12px; padding: .5rem .9rem; margin: .8rem 0; }
+summary { font-weight: 800; min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+ul { padding-left: 1.2rem; margin: .4rem 0; }
+li { margin: .3rem 0; }
+.fehler { background: var(--redbg); color: var(--red); border-radius: 10px; padding: .7rem; font-weight: 700; }
+.wochen { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .3rem; }
+.wochen .btn.aktiv { background: var(--blue); color: #fff; }
+.kand button { display: block; width: 100%; text-align: left; margin: .3rem 0; }
+#toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); background: var(--ink); color: #fff; padding: .7rem 1.1rem; border-radius: 10px; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 92vw; }
+#toast.on { opacity: 1; }
+.zeile > div:first-child, .posten > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.zeile select { display: block; width: 100%; margin-top: .3rem; }

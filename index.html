@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d63">
+<title>PVG-Prüfung</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>PVG-Prüfung</h1>
+  <label class="btn primary" id="lblPdf">Rechnung öffnen<input type="file" id="filePdf" accept="application/pdf" multiple hidden></label>
+</header>
+<main>
+  <section id="status"></section>
+  <section id="rekl"></section>
+  <section id="remi"></section>
+  <section id="mehr"></section>
+  <section id="sicherung">
+    <h2>Sicherung</h2>
+    <div class="row">
+      <button class="btn" id="btnSave">Sichern</button>
+      <label class="btn">Laden<input type="file" id="fileJson" accept="application/json,.json" hidden></label>
+    </div>
+    <p id="lastSave" class="dim"></p>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
